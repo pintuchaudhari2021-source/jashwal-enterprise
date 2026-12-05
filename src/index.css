@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Native <dialog> modal scroll containment (modern web guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Smooth top-layer entry & exit animations for modals & bottom-sheet drawers */
+dialog.top-layer-modal {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.top-layer-modal {
+    transform: scale(0.94) translateY(8px);
+  }
+  dialog.top-layer-drawer {
+    transform: translateY(100%);
+  }
+}
+
+dialog.top-layer-modal[open]:not([data-closing='true']) {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+@starting-style {
+  dialog.top-layer-modal[open]:not([data-closing='true']) {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.top-layer-modal[open]:not([data-closing='true']) {
+      transform: scale(0.94) translateY(8px);
+    }
+  }
+}
+
+dialog.top-layer-drawer {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-behavior: allow-discrete;
+}
+
+dialog.top-layer-drawer[open]:not([data-closing='true']) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  dialog.top-layer-drawer[open]:not([data-closing='true']) {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.top-layer-drawer[open]:not([data-closing='true']) {
+      transform: translateY(100%);
+    }
+  }
+}
+
+dialog.top-layer-modal::backdrop,
+dialog.top-layer-drawer::backdrop {
+  background-color: rgba(25, 28, 30, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.top-layer-modal[open]:not([data-closing='true'])::backdrop,
+dialog.top-layer-drawer[open]:not([data-closing='true'])::backdrop {
+  background-color: rgba(25, 28, 30, 0.56);
+  backdrop-filter: blur(2px);
+}
+
+@starting-style {
+  dialog.top-layer-modal[open]:not([data-closing='true'])::backdrop,
+  dialog.top-layer-drawer[open]:not([data-closing='true'])::backdrop {
+    background-color: rgba(25, 28, 30, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.top-layer-modal,
+  dialog.top-layer-drawer,
+  dialog.top-layer-modal::backdrop,
+  dialog.top-layer-drawer::backdrop {
+    transition-duration: 100ms;
+  }
+}
+
+/* Staggered product card entrance (150ms - 350ms, compositor-only) */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-enter {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-card-enter {
+    animation: cardEnter 240ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+/* Cart badge bounce feedback when tapping ADD */
+@keyframes cartBounce {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.22);
+  }
+  70% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-cart-bounce {
+    animation: cartBounce 320ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+/* Slide up floating cart bar */
+@keyframes floatBarIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-float-bar {
+    animation: floatBarIn 220ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}

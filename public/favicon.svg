@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0C831F"/>
+  <path d="M18 24 H46 L43 46 H21 Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <path d="M25 24 V20 A7 7 0 0 1 39 20 V24" fill="none" stroke="#C9FFBE" stroke-width="4" stroke-linecap="round"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="14" fill="#0C831F">JE</text>
+</svg>

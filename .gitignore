@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Production build output (built automatically by .github/workflows/deploy.yml)
+dist/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.local
